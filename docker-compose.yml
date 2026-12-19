@@ -1,8 +1,7 @@
 services:
   welcomer-bot:
-    build: .
-    pull_policy: build
-    image: slack-welcomer-bot
+    image: ghcr.io/lordseriouspig/slack-welcomer-bot:production
+    pull_policy: always
     init: true
     restart: unless-stopped
     environment:
