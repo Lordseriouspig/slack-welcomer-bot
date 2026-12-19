@@ -4,6 +4,15 @@ services:
     image: slack-welcomer-bot
     init: true
     restart: unless-stopped
-    env_file: .env
     environment:
+      SLACK_CLIENT_ID: ${SLACK_CLIENT_ID}
+      SLACK_CLIENT_SECRET: ${SLACK_CLIENT_SECRET}
+      SLACK_SIGNING_SECRET: ${SLACK_SIGNING_SECRET}
+      SLACK_APP_TOKEN: ${SLACK_APP_TOKEN}
+      SLACK_BOT_TOKEN: ${SLACK_BOT_TOKEN}
+      SLACK_USER_TOKEN: ${SLACK_USER_TOKEN}
+      PUB_CHANNEL: ${PUB_CHANNEL}
+      PRIV_CHANNEL: ${PRIV_CHANNEL}
+      DM_USER: ${DM_USER}
+      USERGROUP: ${USERGROUP}
       NODE_ENV: production
