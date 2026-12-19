@@ -1,6 +1,7 @@
 services:
   welcomer-bot:
     build: .
+    pull_policy: build
     image: slack-welcomer-bot
     init: true
     restart: unless-stopped
