@@ -16,14 +16,6 @@
       "display_name": "Lachlan's Welcomer Bot",
       "always_online": true
     },
-    "shortcuts": [
-      {
-        "name": "Run sample shortcut",
-        "type": "global",
-        "callback_id": "sample_shortcut_id",
-        "description": "Runs a sample shortcut"
-      }
-    ],
     "slash_commands": [
       {
         "command": "/join-lachlans-channel",
@@ -34,23 +26,13 @@
   },
   "oauth_config": {
     "scopes": {
-      "user": [
-        "usergroups:write"
-      ],
-      "bot": [
-        "channels:read",
-        "chat:write",
-        "groups:read",
-        "mpim:read",
-        "commands"
-      ]
+      "user": ["usergroups:read", "usergroups:write"],
+      "bot": ["channels:read", "chat:write", "groups:read", "mpim:read", "commands"]
     }
   },
   "settings": {
     "event_subscriptions": {
-      "bot_events": [
-        "member_joined_channel"
-      ]
+      "bot_events": ["member_joined_channel"]
     },
     "interactivity": {
       "is_enabled": true
