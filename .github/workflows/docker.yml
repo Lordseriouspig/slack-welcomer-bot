@@ -1,0 +1,120 @@
+name: Build and publish bot image
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: slack-welcomer-bot-production-build
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-arm64:
+    name: Build ARM64 image
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push ARM64 image
+        env:
+          OWNER: ${{ github.repository_owner }}
+          GIT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          OWNER="${OWNER,,}"
+
+          docker buildx build \
+            --platform linux/arm64 \
+            --pull \
+            --push \
+            --tag "ghcr.io/${OWNER}/slack-welcomer-bot:arm64-${GIT_SHA}" \
+            --file Dockerfile \
+            .
+
+  build-amd64:
+    name: Build AMD64 image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push AMD64 image
+        env:
+          OWNER: ${{ github.repository_owner }}
+          GIT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          OWNER="${OWNER,,}"
+
+          docker buildx build \
+            --platform linux/amd64 \
+            --pull \
+            --push \
+            --tag "ghcr.io/${OWNER}/slack-welcomer-bot:amd64-${GIT_SHA}" \
+            --file Dockerfile \
+            .
+
+  publish-manifests:
+    name: Publish multi-platform manifest
+    runs-on: ubuntu-24.04
+    needs:
+      - build-arm64
+      - build-amd64
+    timeout-minutes: 30
+
+    steps:
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create multi-platform manifest
+        env:
+          OWNER: ${{ github.repository_owner }}
+          GIT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          OWNER="${OWNER,,}"
+          base="ghcr.io/${OWNER}/slack-welcomer-bot"
+
+          docker buildx imagetools create \
+            --tag "${base}:production" \
+            --tag "${base}:sha-${GIT_SHA}" \
+            "${base}:arm64-${GIT_SHA}" \
+            "${base}:amd64-${GIT_SHA}"
