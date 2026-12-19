@@ -7,14 +7,14 @@ export const sendMessageCallback = async ({ ack, client, body, logger, respond }
       text: `hOi!!! <@${body.user.id}> is heRE!`,
     });
     await respond({
-      response_type: "ephemeral",
-      text: 'yaYY! i sent message!!!'
+      response_type: 'ephemeral',
+      text: 'yaYY! i sent message!!!',
     });
   } catch (err) {
     logger.error(err);
     await respond({
-      response_type: "ephemeral",
-      text:'nOOOOO!!!!! sOmething went wrong!!'
+      response_type: 'ephemeral',
+      text: 'nOOOOO!!!!! sOmething went wrong!!',
     });
   }
 };

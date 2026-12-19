@@ -1,11 +1,13 @@
 export const memberJoinedChannelCallback = async ({ client, context, event, logger }) => {
-  logger.debug(`member_joined_channel received: user=${event.user} channel=${event.channel} inviter=${event.inviter ?? 'none'}`);
+  logger.debug(
+    `member_joined_channel received: user=${event.user} channel=${event.channel} inviter=${event.inviter ?? 'none'}`,
+  );
   const PUB_CHANNEL = process.env.PUB_CHANNEL;
   const PRIV_CHANNEL = process.env.PRIV_CHANNEL;
   const DM_USER = process.env.DM_USER;
 
-  logger.debug("join channel fired")
-  console.log(`join channel fired`)
+  logger.debug('join channel fired');
+  console.log('join channel fired');
 
   if (event.channel !== PUB_CHANNEL && event.channel !== PRIV_CHANNEL) return;
   if (event.user === context.botUserId) return;

@@ -1,0 +1,9 @@
+services:
+  welcomer-bot:
+    build: .
+    image: slack-welcomer-bot
+    init: true
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production

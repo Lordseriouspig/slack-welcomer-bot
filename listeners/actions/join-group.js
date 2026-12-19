@@ -14,14 +14,14 @@ export const joinGroupCallback = async ({ ack, client, body, logger, respond }) 
       token: process.env.SLACK_USER_TOKEN,
     });
     await respond({
-      response_type: "ephemeral",
-      text: "yaYY! you've been added to the ping group!!!"
+      response_type: 'ephemeral',
+      text: "yaYY! you've been added to the ping group!!!",
     });
   } catch (err) {
     logger.error(err);
     await respond({
-      response_type: "ephemeral",
-      text: 'nOOOOO!!!!! sOmething went wrong!!'
+      response_type: 'ephemeral',
+      text: 'nOOOOO!!!!! sOmething went wrong!!',
     });
   }
 };
