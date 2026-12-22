@@ -1,3 +1,5 @@
+# slack-welcomer-bot
+
 This is a simple little Slack bot made for Day 4 of Hack Club's Advent that sends an ephemeral message to any users who join one of two configurable channels. It allows the user to choose to send a welcome message for them, and also allows them to join a configurable ping group. A configurable user, usually the channel owner, will also recieve a log, and there are more features planned soon.
 
 ## Usage
